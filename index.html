@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shankar R Bhat | Personal Website</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #26344a;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: #173b70;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #dce9ff;
+}
+
+header .contact {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+header a {
+    color: #ffd166;
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+nav {
+    background: #2675c9;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+nav button {
+    border: none;
+    background: transparent;
+    color: white;
+    padding: 16px 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #ffd166;
+    color: #173b70;
+}
+
+/* MAIN */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.page {
+    display: none;
+    animation: fade 0.4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HOME */
+.hero {
+    background: white;
+    padding: 45px 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.hero h2 {
+    color: #173b70;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: #59677a;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #e4efff;
+    color: #2675c9;
+    padding: 6px 17px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* SECTION HEADING */
+.section-title {
+    color: #173b70;
+    font-size: 27px;
+    border-bottom: 3px solid #2675c9;
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+}
+
+/* CARDS */
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.card h3 {
+    color: #173b70;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.card h4 {
+    color: #2675c9;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.card p {
+    color: #536174;
+    margin-bottom: 8px;
+}
+
+.card ul {
+    padding-left: 22px;
+    color: #536174;
+}
+
+.card li {
+    margin-bottom: 6px;
+}
+
+/* RESUME LAYOUT */
+.resume-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.skill {
+    display: inline-block;
+    background: #e4efff;
+    color: #173b70;
+    padding: 7px 13px;
+    border-radius: 5px;
+    margin: 5px 3px;
+    font-size: 14px;
+}
+
+.education-item,
+.project-item,
+.activity-item {
+    border-left: 3px solid #2675c9;
+    padding-left: 15px;
+    margin-bottom: 22px;
+}
+
+.education-item:last-child,
+.project-item:last-child,
+.activity-item:last-child {
+    margin-bottom: 0;
+}
+
+.year {
+    color: #2675c9;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* BIO-DATA */
+.bio-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bio-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.bio-table td:first-child {
+    width: 35%;
+    color: #173b70;
+    font-weight: bold;
+    background: #edf3fc;
+}
+
+/* BUTTON */
+.print-btn {
+    background: #2675c9;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.print-btn:hover {
+    background: #173b70;
+}
+
+/* FOOTER */
+footer {
+    background: #173b70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 750px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav button {
+        padding: 12px 15px;
+    }
+
+    .resume-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .bio-table td {
+        padding: 10px;
+    }
+}
+
+/* PRINT */
+@media print {
+    nav, footer, .print-btn {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    header {
+        background: white;
+        color: black;
+        padding: 15px;
+    }
+
+    header a {
+        color: black;
+    }
+
+    .container {
+        width: 100%;
+        margin: 10px auto;
+    }
+
+    .page {
+        display: none !important;
+    }
+
+    #resume {
+        display: block !important;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>SHANKAR R BHAT</h1>
+    <p>Computer Science Undergraduate</p>
+
+    <div class="contact">
+        (+91) 99470 75920 |
+        rbattshankar@gmail.com |
+        <a href="https://www.linkedin.com/in/shankar-r-bhat-ab8540306/"
+           target="_blank">LinkedIn Profile</a>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <button class="active" onclick="showPage('home', this)">Home</button>
+    <button onclick="showPage('resume', this)">Resume</button>
+    <button onclick="showPage('biodata', this)">Bio-data</button>
+    <button onclick="showPage('projects', this)">Projects</button>
+    <button onclick="showPage('contact', this)">Contact</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <span class="hero-label">WELCOME TO MY WEBSITE</span>
+
+        <h2>Hello, I'm Shankar R Bhat</h2>
+
+        <p>
+            Computer Science undergraduate at Vivekananda College of
+            Engineering & Technology with an interest in software
+            development and practical technology solutions.
+
+            I enjoy learning programming, exploring new technologies,
+            working on projects and participating in hackathons.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>About Me</h3>
+        <p>
+            I am currently building a foundation in C and Python,
+            with introductory exposure to frontend development
+            through hands-on learning and project work.
+        </p>
+        <p>
+            I am eager to learn, collaborate in teams and gain
+            practical experience through projects and hackathons.
+        </p>
+    </div>
+
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="page">
+
+    <button class="print-btn" onclick="window.print()">
+        Print Resume
+    </button>
+
+    <h2 class="section-title">My Resume</h2>
+
+    <div class="resume-grid">
+
+        <!-- LEFT COLUMN -->
+        <div>
+
+            <div class="card">
+                <h3>Technical Skills</h3>
+
+                <h4>Programming Languages</h4>
+                <span class="skill">C</span>
+                <span class="skill">Python</span>
+
+                <h4>Technologies</h4>
+                <span class="skill">TensorFlow</span>
+                <span class="skill">PyTorch</span>
+
+                <h4>Database</h4>
+                <span class="skill">MySQL</span>
+
+                <h4>Tools</h4>
+                <span class="skill">Git</span>
+
+                <h4>Core Concepts</h4>
+                <ul>
+                    <li>Programming Fundamentals</li>
+                    <li>Object-Oriented Programming</li>
+                    <li>Database Management Systems</li>
+                    <li>Operating Systems</li>
+                    <li>Real-Time Systems</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Certifications</h3>
+                <h4>Entrepreneurship</h4>
+                <p>Short Term Entrepreneurship</p>
+                <p>NITK, Surathkal</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+
+            <div class="card">
+                <h3>Profile</h3>
+                <p>
+                    Computer Science undergraduate at Vivekananda College
+                    of Engineering & Technology with an interest in software
+                    development and practical technology solutions.
+                    Currently building a foundation in C and Python, with
+                    introductory exposure to frontend development through
+                    hands-on learning and project work. Eager to learn,
+                    collaborate in teams, and gain practical experience
+                    through projects and hackathons.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Education</h3>
+
+                <div class="education-item">
+                    <h4>Bachelor of Engineering in Computer Science</h4>
+                    <p>Vivekananda College of Engineering & Technology, Puttur</p>
+                    <p>VTU, Belagavi</p>
+                    <p class="year">CGPA: 7.00 | Expected 2028</p>
+                </div>
+
+                <div class="education-item">
+                    <h4>Higher Secondary Education</h4>
+                    <p>Sharada PU College, Mangalore</p>
+                    <p>KSEAB, Bengaluru</p>
+                    <p class="year">88.5% | 2023</p>
+                </div>
+
+                <div class="education-item">
+                    <h4>Secondary School Certificate</h4>
+                    <p>Durga Higher Secondary School, Kanhangad</p>
+                    <p>Kerala State Board</p>
+                    <p class="year">98.6% | 2021</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Leadership & Activities</h3>
+
+                <div class="activity-item">
+                    <h4>SAC Volunteer</h4>
+                    <p>IEEE Computer Society, VCET</p>
+                    <p>
+                        Supported technical events, workshops,
+                        and student-focused activities.
+                    </p>
+                </div>
+
+                <div class="activity-item">
+                    <h4>ECELL Student Co-ordinator</h4>
+                    <p>VCET Puttur</p>
+                    <p>
+                        Assisted in organizing inter-college events
+                        and coordinating student teams.
+                    </p>
+                </div>
+
+                <div class="activity-item">
+                    <h4>Hackathon Participant</h4>
+                    <p>
+                        Participated in 4–5 hackathons, collaborating
+                        with teams to explore problem statements,
+                        develop ideas and gain hands-on experience.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BIO-DATA -->
+<section id="biodata" class="page">
+
+    <h2 class="section-title">My Bio-data</h2>
+
+    <div class="card">
+        <h3>Personal and Academic Details</h3>
+
+        <table class="bio-table">
+            <tr>
+                <td>Name</td>
+                <td>Shankar R Bhat</td>
+            </tr>
+            <tr>
+                <td>Course</td>
+                <td>Bachelor of Engineering</td>
+            </tr>
+            <tr>
+                <td>Branch</td>
+                <td>Computer Science</td>
+            </tr>
+            <tr>
+                <td>College</td>
+                <td>Vivekananda College of Engineering & Technology, Puttur</td>
+            </tr>
+            <tr>
+                <td>University</td>
+                <td>VTU, Belagavi</td>
+            </tr>
+            <tr>
+                <td>CGPA</td>
+                <td>7.00</td>
+            </tr>
+            <tr>
+                <td>Programming Languages</td>
+                <td>C, Python</td>
+            </tr>
+            <tr>
+                <td>Database</td>
+                <td>MySQL</td>
+            </tr>
+            <tr>
+                <td>Tools</td>
+                <td>Git</td>
+            </tr>
+            <tr>
+                <td>Career Interest</td>
+                <td>Software Development</td>
+            </tr>
+        </table>
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="page">
+
+    <h2 class="section-title">My Projects</h2>
+
+    <div class="card">
+        <h3>01. Railway Ticket Reservation System</h3>
+
+        <h4>Technologies: PHP, MySQL</h4>
+
+        <p>
+            Developed a basic railway reservation application
+            covering user authentication, train search, booking,
+            and cancellation workflows.
+        </p>
+
+        <p>
+            Worked with database operations to store and
+            manage reservation details.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>02. Voice-Controlled AI Robot Simulation</h3>
+
+        <h4>Technologies: JavaScript, Python</h4>
+
+        <p>
+            Explored a voice-controlled robot simulation with
+            speech input and command-based interactions.
+        </p>
+
+        <p>
+            Worked on connecting user voice commands with
+            simulated robotic actions in a virtual environment.
+        </p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="card">
+        <h3>Get in Touch</h3>
+
+        <p><b>Name:</b> Shankar R Bhat</p>
+
+        <p>
+            <b>Phone:</b>
+            (+91) 99470 75920
+        </p>
+
+        <p>
+            <b>Email:</b>
+            <a href="mailto:rbattshankar@gmail.com">
+                rbattshankar@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <b>LinkedIn:</b>
+            <a href="https://www.linkedin.com/in/shankar-r-bhat-ab8540306/"
+               target="_blank">
+                Visit LinkedIn Profile
+            </a>
+        </p>
+    </div>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Shankar R Bhat | Personal Resume Website</p>
+    <p>Designed using HTML, CSS, JavaScript and jQuery</p>
+</footer>
+
+<script>
+
+// Function to change pages
+function showPage(pageId, button) {
+
+    $(".page").removeClass("active");
+
+    $("#" + pageId).addClass("active");
+
+    $("nav button").removeClass("active");
+
+    $(button).addClass("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// jQuery card hover effect
+$(document).ready(function() {
+
+    $(".card").hover(
+        function() {
+            $(this).css("transform", "translateY(-4px)");
+        },
+        function() {
+            $(this).css("transform", "translateY(0)");
+        }
+    );
+
+});
+
+</script>
+
+</body>
+</html>
